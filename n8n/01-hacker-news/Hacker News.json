@@ -1,0 +1,103 @@
+{
+  "name": "Hacker News",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "80f187ad-bc21-4689-a446-9dc0f5799640",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "all",
+        "limit": 10,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hackerNews",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "dbb2b9fa-3b3d-48d0-88ee-dbf646bae983",
+      "name": "Get many items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e10e933f-8a35-498f-87dc-015f24c869d0",
+              "name": "Title ",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "ebbf912f-d50d-4855-ab84-1733d093f720",
+              "name": "Link",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "88f9de13-fdcc-4450-b967-a116a1313cd0",
+              "name": "Author",
+              "value": "={{ $json.author }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "f9597896-b942-464e-908c-ba1c3465b66a",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get many items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many items": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a5e893f5-e27d-4de6-be52-ca23a4947031",
+  "meta": {
+    "instanceId": "c42693451c7ef4090e8003061fb08f1a42ceb0282af1c8d0d5e618fa003fa3e3"
+  },
+  "nodeGroups": [],
+  "id": "fRdAim04Q7H51F1U",
+  "tags": []
+}
